@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내집마련 부대비용 계산기 | 부상구</title>
+<meta name="description" content="취득세·중개보수·등기비용·이사비까지. 집 살 때 매매가 말고 실제로 더 드는 돈이 얼마인지 3분 만에 확인하세요.">
+<meta name="theme-color" content="#9ECC3C">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://busang-gu.github.io/cost-calculator/">
+
+<!-- Open Graph (카카오톡·페북 공유 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부상구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://busang-gu.github.io/cost-calculator/">
+<meta property="og:title" content="내집마련 부대비용 계산기 | 부상구">
+<meta property="og:description" content="취득세·중개보수·등기·이사비까지. 집 살 때 실제로 더 드는 돈, 3분 만에 확인.">
+<meta property="og:image" content="https://busang-gu.github.io/cost-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내집마련 부대비용 계산기 | 부상구">
+<meta name="twitter:description" content="집 살 때 매매가 말고 실제로 더 드는 돈, 3분 만에 확인.">
+<meta name="twitter:image" content="https://busang-gu.github.io/cost-calculator/og-image.png">
+
+<!-- 파비콘 (인라인 SVG) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239ECC3C'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="부대비용계산기">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root{
+    --brand:#9ECC3C; --brand-dark:#7FA82E; --brand-tint:#F4F9E8;
+    --ink:#1A1D17; --ink-soft:#5A5F54; --ink-faint:#9AA093;
+    --paper:#FCFBF7; --line:#E7E5DC; --white:#fff;
+    --bad:#C0392B; --ok:#4A7A1E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);font-feature-settings:"tnum";line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px 80px}
+  header{padding:28px 0 8px;text-align:center}
+  header .eyebrow{font-size:12px;color:var(--ink-faint);letter-spacing:.02em}
+  header h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  header h1 em{font-style:normal;color:var(--brand-dark)}
+  header p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+  .basis{display:inline-block;margin-top:10px;font-size:11px;color:var(--ink-faint);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--white)}
+
+  .prog{display:flex;gap:6px;margin:22px 0 18px}
+  .prog span{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+  .prog span.on{background:var(--brand)}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .step-title{font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .step-sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  .q{margin-top:20px}
+  .q-label{font-size:13px;font-weight:600;margin-bottom:8px;display:block}
+  .q-help{font-size:11.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5}
+  .opts{display:grid;gap:8px}
+  .opts.cols2{grid-template-columns:1fr 1fr}
+  .opt{border:1.5px solid var(--line);background:var(--white);border-radius:10px;padding:12px 12px;font-size:13.5px;text-align:left;cursor:pointer;transition:all .12s;color:var(--ink);font-family:inherit}
+  .opt small{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px;font-weight:400}
+  .opt.sel{border-color:var(--brand-dark);background:var(--brand-tint);font-weight:600}
+  .field{position:relative}
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 60px 12px 14px;font-size:16px;font-family:inherit;background:var(--white);font-feature-settings:"tnum"}
+  .field input:focus{outline:none;border-color:var(--brand-dark)}
+  .field .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-faint)}
+  .field-echo{font-size:12px;color:var(--brand-dark);font-weight:600;margin-top:6px;min-height:16px}
+
+  .btnrow{display:flex;gap:8px;margin-top:24px}
+  .btn{flex:1;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .12s}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .btn-main{background:var(--ink);color:#fff}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);flex:0 0 90px}
+
+  /* results */
+  .r-summary{background:var(--ink);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:14px}
+  .r-summary .lbl{font-size:12px;opacity:.65}
+  .r-summary .big{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .r-summary .sub{font-size:12.5px;opacity:.75;margin-top:10px;line-height:1.6}
+  .r-summary .cash{font-size:12.5px;opacity:.9;margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;line-height:1.6}
+  .g-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+  .g-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .g-name{font-size:14px;font-weight:700}
+  .g-sum{font-size:15px;font-weight:800;color:var(--brand-dark)}
+  .g-rows{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px;color:var(--ink-soft)}
+  .g-rows div{display:flex;justify-content:space-between;padding:3px 0}
+  .g-rows .minus{color:var(--ok);font-weight:600}
+  .g-note{margin-top:8px;font-size:11.5px;color:var(--ink-faint);line-height:1.55}
+
+  .oneliner{background:var(--brand-tint);border-radius:14px;padding:16px 18px;margin:18px 0}
+  .oneliner .t{font-size:11.5px;font-weight:700;color:var(--brand-dark)}
+  .oneliner p{font-size:13.5px;margin-top:5px;line-height:1.65}
+
+  .share{display:flex;gap:8px;margin:14px 0}
+  .share button{flex:1;background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all .12s}
+  .share button:active{background:var(--brand-tint)}
+
+  .xlink{display:block;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:12px;text-decoration:none;color:var(--ink)}
+  .xlink .t{font-size:13.5px;font-weight:700}
+  .xlink .s{font-size:12px;color:var(--ink-soft);margin-top:3px}
+  .xlink .go{color:var(--brand-dark);font-weight:700}
+
+  .cta{background:var(--white);border:1.5px solid var(--brand);border-radius:14px;padding:18px;text-align:center;margin-top:20px}
+  .cta .t{font-size:14px;font-weight:700}
+  .cta p{font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.6}
+  .cta a{display:inline-block;margin-top:12px;background:var(--brand);color:var(--ink);font-weight:700;font-size:14px;padding:11px 26px;border-radius:10px;text-decoration:none}
+  .cta .ig{display:block;margin-top:10px;font-size:12px;color:var(--ink-faint);text-decoration:none}
+
+  .disclaimer{font-size:11px;color:var(--ink-faint);line-height:1.7;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .redo{display:block;width:100%;margin-top:16px;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:13px;font-size:13.5px;color:var(--ink-soft);cursor:pointer;font-family:inherit}
+  .hidden{display:none}
+  footer{text-align:center;font-size:11px;color:var(--ink-faint);margin-top:34px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;padding:11px 20px;border-radius:99px;opacity:0;transition:all .25s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">부상구의 내 집 마련 도구</div>
+    <h1>내집마련 <em>부대비용 계산기</em></h1>
+    <p>취득세 · 중개보수 · 등기 · 이사비까지<br>매매가 말고 실제로 더 드는 돈, 3분 안에 확인하세요.</p>
+    <span class="basis" id="basisDate"></span>
+  </header>
+
+  <div class="prog" id="prog"></div>
+
+  <div id="stepBox" class="card"></div>
+
+  <div id="resultBox" class="hidden"></div>
+
+  <footer>@busang.gu · 이 계산기는 공시된 세율·요율로 계산하는 사전 체크 도구이며,<br>세무·법률 자문이 아닙니다.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   설정 링크
+===================================================================== */
+const LINKS = {
+  openChat: "https://open.kakao.com/o/gNTtgLri",
+  instagram: "https://instagram.com/busang.gu",
+  loanCalc: "https://busang-gu.github.io/loan-calculator/",
+};
+
+/* =====================================================================
+   RULES — 세율·요율 테이블 (여기만 수정하면 됨)
+   기준일·출처는 VERIFICATION.md와 함께 갱신. ⚠ 표시는 갱신 시 재확인.
+   금액 단위: 만원
+===================================================================== */
+const RULES = {
+  basisDate: "2026.07.11",
+  acq: { // 취득세 (주택 유상취득, 지방세법 §11)
+    // 1주택 기본: 6억↓ 1% / 6~9억 (P억×2/3−3)% / 9억↑ 3%
+    // 다주택 중과: 조정 2주택 8%, 3주택 12(조정)/8(비조정), 4주택↑·법인 12
+    // ⚠ 중과 완화(3주택 6% 등)는 '26.7 현재 미입법 — 입법 시 수정
+    surchargeEduc: 0.4,          // 중과(8·12%) 시 지방교육세 0.4% 고정
+    nongteukBase: 0.2,           // 85㎡ 초과 농특세 (기본세율 구간)
+    nongteuk8: 0.6, nongteuk12: 1.0, // 중과 구간 농특세 (85㎡ 초과)
+    firstTimeCap: 200,           // 생애최초 감면 한도 200만원
+    firstTimePriceCap: 120000,   // 생애최초 대상: 취득가 12억 이하
+    firstTimeSunset: "2028.12.31", // 일몰 (지특법 §36의3, '26.7 확인)
+  },
+  broker: [ // 중개보수 상한요율 (매매, 서울시 조례 — 타 시·도 대부분 동일) [상한가(만), 요율%, 한도액(만)]
+    [5000, 0.6, 25],
+    [20000, 0.5, 80],
+    [90000, 0.4, null],
+    [120000, 0.5, null],
+    [150000, 0.6, null],
+    [Infinity, 0.7, null],
+  ],
+  bond: { // 국민주택채권 매입률 (%): 공시가 구간별 [상한(만), 서울·광역시, 그 외]
+    table: [
+      [2000, 0, 0],
+      [5000, 1.3, 1.3],
+      [10000, 1.9, 1.4],
+      [16000, 2.1, 1.6],
+      [26000, 2.3, 1.8],
+      [60000, 2.6, 2.1],
+      [Infinity, 3.1, 2.6],
+    ],
+    defaultDiscount: 8.5,        // ⚠ 즉시매도 할인율 근사 — 매일 변동, 기금/은행 고시 확인
+    pubEstimate: 0.7,            // 공시가 미입력 시 매매가 × 70% 추정
+  },
+  stamp: [ // 인지세 (계약서 기재금액 기준, 정액): [상한(만), 세액(만)]
+    [1000, 0],
+    [3000, 2],
+    [5000, 4],
+    [10000, 7],
+    [100000, 15],
+    [Infinity, 35],
+  ],
+  regiFee: { pro: 1.8, self: 1.0 }, // 등기신청수수료: 방문 1.8 / 전자 1.0 ('25.8.1 인상 반영)
+  legalFeeDefault: 45,              // 법무사 보수 근사 (자율화 — 30~60만 편차, 참고용)
+  moving: { move: 120, clean: 40, mgmt: 30 }, // 이사비·입주청소·선수관리비 기본값 (참고 근사)
+};
+
+/* =====================================================================
+   상태
+===================================================================== */
+const state = {
+  price: null,          // 매매가, 만원
+  region: null,         // metro(서울·광역시) | other — 채권 매입률용
+  adjusted: null,       // 조정대상지역 여부 — 다주택 중과 판정용
+  over85: null,         // 전용 85㎡ 초과
+  pubPrice: null,       // 공시가격(선택)
+  houses: null,         // firstLife | first | moveUp | h2 | h3 | h4
+  loan: 0,              // 대출 예정액
+  regi: null,           // pro | self
+  legalFee: RULES.legalFeeDefault,
+  discount: RULES.bond.defaultDiscount,
+  moveCost: RULES.moving.move,
+  cleanCost: RULES.moving.clean,
+  mgmtDeposit: RULES.moving.mgmt,
+};
+
+const fmtEok = (man) => {
+  if (man == null) return "-";
+  const eok = man / 10000;
+  return eok >= 1 ? (Math.round(eok * 100) / 100).toLocaleString("ko-KR") + "억" : man.toLocaleString("ko-KR") + "만원";
+};
+const fmtW = (man) => {
+  if (man == null) return "-";
+  const neg = man < 0; const v = Math.abs(man);
+  let out;
+  if (v >= 10000) {
+    const eok = Math.floor(v / 10000), rest = Math.round(v % 10000);
+    out = rest > 0 ? `${eok}억 ${rest.toLocaleString("ko-KR")}만원` : `${eok}억원`;
+  } else if (v < 10) {
+    out = (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만원";
+  } else {
+    out = Math.round(v).toLocaleString("ko-KR") + "만원";
+  }
+  return (neg ? "−" : "") + out;
+};
+const comma = (n) => (n == null || n === "" ? "" : Number(n).toLocaleString("ko-KR"));
+
+/* =====================================================================
+   위저드
+===================================================================== */
+const steps = [
+  { // 0 — 사려는 집
+    title: "사려는 집",
+    sub: "가격·지역·면적이 세금과 요율을 결정합니다.",
+    render(el) {
+      el.innerHTML = `
+        ${numField("매매가", "price", "만원", "예: 7억 → 70000")}
+        ${q("집이 있는 지역은?", "region", [
+          ["metro", "서울·광역시", "국민주택채권 매입률이 높은 지역"],
+          ["other", "그 외 지역", "경기도(광역시 아님)·기타 시·군 포함"],
+        ])}
+        ${q("조정대상지역인가요?", "adjusted", [
+          [true, "조정대상지역", "서울 전역 + 경기 15곳 ('26.7 기준) — 국토부 공고 확인"],
+          [false, "비조정지역", ""],
+        ], "1주택이면 중과가 없어 결과에 영향 없습니다. 2주택 이상 취득 시에만 중요해요.")}
+        ${q("전용면적이 85㎡를 넘나요?", "over85", [[false, "85㎡ 이하", "34평형 이하 대부분 해당 · 농특세 비과세"], [true, "85㎡ 초과", "농어촌특별세 0.2% 추가"]])}
+        ${numField("공시가격 (선택)", "pubPrice", "만원", "국민주택채권 계산용. 모르면 비워두세요 — 매매가의 70%로 추정합니다")}
+      `;
+    },
+    valid: () => state.price > 0 && state.region !== null && state.adjusted !== null && state.over85 !== null,
+  },
+  { // 1 — 내 상황
+    title: "내 상황",
+    sub: "주택 수에 따라 취득세가 최대 12배 차이 납니다.",
+    render(el) {
+      el.innerHTML = `
+        ${q("이번 집을 사면 몇 주택이 되나요?", "houses", [
+          ["firstLife", "생애최초 첫 집", "본인·배우자 모두 주택 소유 이력 없음 → 취득세 최대 200만원 감면"],
+          ["first", "무주택 → 1주택 (생애최초는 아님)", "과거 소유 이력 있음"],
+          ["moveUp", "갈아타기 (일시적 2주택)", "기존 집 처분 예정 → 기본세율 적용"],
+          ["h2", "2주택이 됨", "조정대상지역이면 8% 중과"],
+          ["h3", "3주택이 됨", "조정 12% / 비조정 8%"],
+          ["h4", "4주택 이상", "12% 중과"],
+        ])}
+        ${numField("대출 예정액", "loan", "만원", "대출 계산기에서 확인한 금액. 없으면 0", false)}
+      `;
+    },
+    valid: () => state.houses !== null && state.loan !== null,
+  },
+  { // 2 — 비용 옵션
+    title: "비용 옵션",
+    sub: "협의·선택 가능한 항목이에요. 기본값 그대로 둬도 됩니다.",
+    render(el) {
+      el.innerHTML = `
+        ${q("등기는 어떻게 하실 건가요?", "regi", [
+          ["pro", "법무사에게 맡김", "보수 지급 · 방문신청 수수료"],
+          ["self", "셀프 전자등기", "보수 0원 · 수수료 1만원 — 시간·품 필요"],
+        ])}
+        ${state.regi !== "self" ? numField("법무사 보수 (참고 근사)", "legalFee", "만원", "자율·협의 사항. 시장 수준 약 30~60만원", false) : ""}
+        ${numField("국민주택채권 즉시매도 할인율", "discount", "%", "매일 변동 — 모르면 8.5 그대로. 실시간 값은 주택도시기금·은행 고시", true)}
+        ${numField("이사비 (참고)", "moveCost", "만원", "포장이사 시장가 대략 100~200만원. 안 넣으려면 0", false)}
+        ${numField("입주청소 (참고)", "cleanCost", "만원", "30평형 기준 대략 40만원 안팎. 안 넣으려면 0", false)}
+        ${numField("선수관리비 (아파트, 참고)", "mgmtDeposit", "만원", "매도인에게 정산해주는 관리비 예치금. 아파트 아니면 0", false)}
+      `;
+    },
+    valid: () => state.regi !== null,
+  },
+];
+
+function q(label, key, options, help) {
+  const btns = options.map(([val, txt, sm]) => {
+    const v = typeof val === "string" ? `'${val}'` : val;
+    const sel = state[key] === val ? "sel" : "";
+    return `<button class="opt ${sel}" onclick="pick('${key}', ${v}, this)">${txt}${sm ? `<small>${sm}</small>` : ""}</button>`;
+  }).join("");
+  return `<div class="q"><span class="q-label">${label}</span><div class="opts ${options.length > 2 ? "" : "cols2"}">${btns}</div>${help ? `<div class="q-help">${help}</div>` : ""}</div>`;
+}
+function numField(label, key, unit, help, allowFloat) {
+  const raw = state[key];
+  const val = raw == null ? "" : (allowFloat ? raw : comma(raw));
+  return `<div class="q"><span class="q-label">${label}</span>
+    <div class="field"><input inputmode="${allowFloat ? "decimal" : "numeric"}" value="${val}" oninput="numInput('${key}', this, ${!!allowFloat})" onkeydown="numKey(event)" placeholder="0"><span class="unit">${unit}</span></div>
+    <div class="field-echo" id="echo-${key}">${(key === "price" || key === "pubPrice" || key === "loan") && raw ? fmtEok(raw) : ""}</div>
+    ${help ? `<div class="q-help">${help}</div>` : ""}</div>`;
+}
+window.pick = (key, val, btn) => {
+  state[key] = val;
+  if (key === "regi") { renderStep(); return; } // 법무사 보수 필드 토글
+  btn.parentElement.querySelectorAll(".opt").forEach((b) => b.classList.remove("sel"));
+  btn.classList.add("sel");
+  refreshNext();
+};
+window.numInput = (key, input, allowFloat) => {
+  const clean = input.value.replace(allowFloat ? /[^\d.]/g : /[^\d]/g, "");
+  const zeroKeys = ["loan", "legalFee", "moveCost", "cleanCost", "mgmtDeposit"];
+  state[key] = clean === "" ? (zeroKeys.includes(key) ? 0 : null) : Number(clean);
+  input.value = allowFloat ? clean : comma(state[key]);
+  const echo = document.getElementById("echo-" + key);
+  if (echo) echo.textContent = (key === "price" || key === "pubPrice" || key === "loan") && state[key] ? fmtEok(state[key]) : "";
+  refreshNext();
+};
+window.numKey = (e) => { if (e.key === "Enter") { e.preventDefault(); go(1); } };
+
+let cur = 0;
+function renderStep() {
+  const box = document.getElementById("stepBox");
+  const s = steps[cur];
+  box.innerHTML = `<div class="step-title">${s.title}</div><div class="step-sub">${s.sub}</div><div id="qs"></div>
+    <div class="btnrow">
+      ${cur > 0 ? `<button class="btn btn-ghost" onclick="go(-1)">이전</button>` : ""}
+      <button class="btn btn-main" id="nextBtn" onclick="go(1)">${cur === steps.length - 1 ? "결과 보기" : "다음"}</button>
+    </div>`;
+  s.render(document.getElementById("qs"));
+  document.getElementById("prog").innerHTML =
+    steps.map((_, i) => `<span class="${i <= cur ? "on" : ""}"></span>`).join("");
+  refreshNext();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function refreshNext() {
+  const btn = document.getElementById("nextBtn");
+  if (btn) btn.disabled = !steps[cur].valid();
+}
+window.go = (dir) => {
+  if (dir === 1 && !steps[cur].valid()) return;
+  cur += dir;
+  if (cur >= steps.length) { showResults(); return; }
+  renderStep();
+};
+
+/* =====================================================================
+   엔진
+===================================================================== */
+// 취득세율 (%) — 지방세법 §11 · 다주택 중과
+function acqRate() {
+  const s = state;
+  const base = () => {
+    const e = s.price / 10000;
+    if (e <= 6) return 1;
+    if (e <= 9) return Math.round((e * 2 / 3 - 3) * 10000) / 10000; // 소수 4자리
+    return 3;
+  };
+  if (s.houses === "h2") return s.adjusted ? 8 : base();
+  if (s.houses === "h3") return s.adjusted ? 12 : 8;
+  if (s.houses === "h4") return 12;
+  return base(); // firstLife · first · moveUp(일시적 2주택)
+}
+
+// 세금 묶음: 취득세 + 지방교육세 + 농특세 − 생애최초 감면
+function taxBundle() {
+  const s = state, R = RULES.acq, P = s.price;
+  const rate = acqRate();
+  const acq = P * rate / 100;
+  let educ, nong;
+  if (rate === 8) { educ = P * R.surchargeEduc / 100; nong = s.over85 ? P * R.nongteuk8 / 100 : 0; }
+  else if (rate === 12) { educ = P * R.surchargeEduc / 100; nong = s.over85 ? P * R.nongteuk12 / 100 : 0; }
+  else { educ = acq / 10; nong = s.over85 ? P * R.nongteukBase / 100 : 0; }
+  let reduce = 0;
+  if (s.houses === "firstLife" && P <= R.firstTimePriceCap) reduce = Math.min(acq, R.firstTimeCap);
+  return { rate, acq, educ, nong, reduce, total: acq + educ + nong - reduce };
+}
+
+// 중개보수 (상한 기준) + VAT
+function brokerFee() {
+  const P = state.price;
+  const [, rate, cap] = RULES.broker.find(([max]) => P < max);
+  let fee = P * rate / 100;
+  if (cap != null) fee = Math.min(fee, cap);
+  return { rate, fee, vat: fee * 0.1 };
+}
+
+// 국민주택채권 실부담 (즉시매도)
+function bondCost() {
+  const R = RULES.bond;
+  const pub = state.pubPrice || Math.round(state.price * R.pubEstimate);
+  const row = R.table.find(([max]) => pub < max);
+  const rate = state.region === "metro" ? row[1] : row[2];
+  const buy = pub * rate / 100;
+  const cost = buy * state.discount / 100;
+  return { pub, rate, buy, cost, estimated: !state.pubPrice };
+}
+
+const stampTax = (amt) => RULES.stamp.find(([max]) => amt <= max)[1];
+
+function calcAll() {
+  const s = state;
+  const tax = taxBundle();
+  const brk = brokerFee();
+  const bond = bondCost();
+  const stamp = stampTax(s.price);
+  const regiFee = RULES.regiFee[s.regi === "self" ? "self" : "pro"];
+  const legal = s.regi === "self" ? 0 : (s.legalFee || 0);
+  const regiTotal = bond.cost + stamp + regiFee + legal;
+  const loanStamp = s.loan > 0 ? stampTax(s.loan) / 2 : 0; // 차주 부담 절반
+  const moving = (s.moveCost || 0) + (s.cleanCost || 0) + (s.mgmtDeposit || 0);
+  const total = tax.total + brk.fee + brk.vat + regiTotal + loanStamp + moving;
+  const pct = total / s.price * 100;
+  const needCash = s.price + total - (s.loan || 0);
+  return { tax, brk, bond, stamp, regiFee, legal, regiTotal, loanStamp, moving, total, pct, needCash };
+}
+
+/* =====================================================================
+   결과 화면
+===================================================================== */
+let LAST = null;
+
+function showResults() {
+  document.getElementById("stepBox").classList.add("hidden");
+  document.getElementById("prog").classList.add("hidden");
+  const box = document.getElementById("resultBox");
+  box.classList.remove("hidden");
+
+  const s = state, r = calcAll();
+
+  const groups = [];
+  groups.push({
+    name: "세금 (취득 관련)", sum: r.tax.total,
+    rows: [
+      [`취득세 ${r.tax.rate}%`, r.tax.acq],
+      ["지방교육세", r.tax.educ],
+      ...(r.tax.nong > 0 ? [["농어촌특별세 (85㎡ 초과)", r.tax.nong]] : []),
+      ...(r.tax.reduce > 0 ? [["생애최초 감면", -r.tax.reduce]] : []),
+    ],
+    note: r.tax.rate >= 8
+      ? "다주택 중과세율이 적용됐어요. 중과 완화 입법 시 달라질 수 있습니다."
+      : (r.tax.reduce > 0 ? `생애최초 감면(한도 200만원, ${RULES.acq.firstTimeSunset}까지) 적용. 3개월 내 전입·3년 거주 요건이 있어요.` : ""),
+  });
+  groups.push({
+    name: "중개보수 (복비)", sum: r.brk.fee + r.brk.vat,
+    rows: [[`중개보수 상한 ${r.brk.rate}%`, r.brk.fee], ["부가세 10%", r.brk.vat]],
+    note: "상한요율 기준 — 중개사와 협의해 낮출 수 있어요.",
+  });
+  groups.push({
+    name: "등기 비용", sum: r.regiTotal,
+    rows: [
+      [`국민주택채권 실부담 (할인율 ${s.discount}%)`, r.bond.cost],
+      ["인지세 (매매계약서)", r.stamp],
+      [`등기신청수수료 (${s.regi === "self" ? "전자" : "방문"})`, r.regiFee],
+      ...(r.legal > 0 ? [["법무사 보수 (참고)", r.legal]] : []),
+    ],
+    note: `채권은 공시가 ${fmtEok(r.bond.pub)}${r.bond.estimated ? " (매매가의 70% 추정)" : ""} × 매입률 ${r.bond.rate}% × 즉시매도 할인율로 계산. 할인율은 매일 변동합니다.`,
+  });
+  if (r.loanStamp > 0) {
+    groups.push({
+      name: "대출 부대비용", sum: r.loanStamp,
+      rows: [["대출 인지세 (차주 부담 절반)", r.loanStamp]],
+      note: "근저당 설정비·감정평가료는 통상 은행 부담이라 넣지 않았어요. 은행별로 다를 수 있습니다.",
+    });
+  }
+  if (r.moving > 0) {
+    groups.push({
+      name: "이사·입주 (참고)", sum: r.moving,
+      rows: [
+        ...(s.moveCost > 0 ? [["이사비", s.moveCost]] : []),
+        ...(s.cleanCost > 0 ? [["입주청소", s.cleanCost]] : []),
+        ...(s.mgmtDeposit > 0 ? [["선수관리비", s.mgmtDeposit]] : []),
+      ],
+      note: "시장 시세 기반 참고 근사치예요.",
+    });
+  }
+
+  const gCards = groups.map((g) => `
+    <div class="g-card">
+      <div class="g-head"><span class="g-name">${g.name}</span><span class="g-sum">${fmtW(g.sum)}</span></div>
+      <div class="g-rows">${g.rows.map(([l, v]) => `<div><span>${l}</span><span class="${v < 0 ? "minus" : ""}">${fmtW(v)}</span></div>`).join("")}</div>
+      ${g.note ? `<div class="g-note">${g.note}</div>` : ""}
+    </div>`).join("");
+
+  // 한 줄 정리: 최대 비중 항목
+  const biggest = groups.reduce((a, b) => (b.sum > a.sum ? b : a), groups[0]);
+  let onePick = `부대비용의 가장 큰 덩어리는 <b>${biggest.name}</b>(${fmtW(biggest.sum)})입니다. `;
+  if (r.tax.rate >= 8) onePick += "다주택 중과가 적용돼 세금 부담이 매우 큽니다. 취득 순서·명의를 반드시 전문가와 점검하세요.";
+  else if (r.tax.reduce > 0) onePick += "생애최초 감면 200만원이 반영됐어요. 취득 후 3개월 내 전입, 3년 거주를 지켜야 추징이 없습니다.";
+  else onePick += `매매가의 약 ${r.pct.toFixed(1)}%가 별도로 들어요. 자기자금 계획에 이 금액을 꼭 얹어서 잡으세요.`;
+
+  LAST = buildSummary(groups, r);
+
+  box.innerHTML = `
+    <div class="r-summary">
+      <div class="lbl">총 부대비용 (예상)</div>
+      <div class="big">${fmtW(Math.round(r.total))}</div>
+      <div class="sub">매매가 ${fmtEok(s.price)}의 약 <b>${r.pct.toFixed(1)}%</b>가 추가로 듭니다</div>
+      <div class="cash">💰 실제 필요 현금 = 매매가 + 부대비용 − 대출<br>
+      <b>${fmtW(Math.round(r.needCash))}</b> <span style="opacity:.65">(대출 ${s.loan > 0 ? fmtEok(s.loan) : "0원"} 기준)</span></div>
+    </div>
+    ${gCards}
+    <div class="share">
+      <button onclick="copySummary()">📋 결과 요약 복사</button>
+      <button onclick="location.reload()">↻ 다시 계산</button>
+    </div>
+    <div class="oneliner"><div class="t">한 줄 정리</div><p>${onePick}</p></div>
+    <a class="xlink" href="${LINKS.loanCalc}">
+      <div class="t">🏦 대출은 얼마까지 나올까? <span class="go">→</span></div>
+      <div class="s">디딤돌·신생아특례·보금자리·시중 주담대 한도를 3분 만에 — 내집마련 대출 계산기</div>
+    </a>
+    <div class="cta">
+      <div class="t">비용 계산이 끝났다면, 이제 집 보는 눈</div>
+      <p>돈 계획은 도구가 해주지만, 어떤 집을 고르느냐는 공부가 필요해요.<br>역세권·대단지·학군지 기준으로 단지 보는 법, 무료 톡방에서 매일 나눕니다.</p>
+      <a href="${LINKS.openChat}" target="_blank" rel="noopener">부상구 무료 톡방 참여하기</a>
+      <a class="ig" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram @busang.gu</a>
+    </div>
+    <button class="redo" onclick="location.reload()">다시 계산하기</button>
+    <div class="disclaimer">
+      · 본 계산기는 ${RULES.basisDate} 기준 공시된 세율·요율에 따른 <b>참고용 사전 체크 도구</b>이며, 세무·법률 자문이 아닙니다.<br>
+      · 취득세는 계약·잔금 시점, 주택 수 판정(분양권·입주권·오피스텔 포함), 지자체 심사에 따라 달라질 수 있습니다. 다주택 중과 완화가 입법되면 중과세율이 변경될 수 있습니다.<br>
+      · 국민주택채권 즉시매도 할인율은 매일 변동합니다. 정확한 값은 주택도시기금·은행 고시를 확인하세요.<br>
+      · 중개보수는 상한요율(서울시 조례 기준)이며 협의로 낮출 수 있고, 시·도별 조례에 따라 다를 수 있습니다. 법무사 보수·이사비 등은 시장 참고치입니다.
+    </div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function buildSummary(groups, r) {
+  const lines = [];
+  lines.push("[부상구 내집마련 부대비용 계산기]");
+  lines.push(`매매가 ${fmtEok(state.price)} 기준 · 총 부대비용 약 ${fmtW(Math.round(r.total))} (${r.pct.toFixed(1)}%)`);
+  lines.push(`실제 필요 현금 약 ${fmtW(Math.round(r.needCash))} (대출 ${state.loan > 0 ? fmtEok(state.loan) : "0원"} 기준)`);
+  lines.push("");
+  groups.forEach((g) => lines.push(`· ${g.name}: ${fmtW(g.sum)}`));
+  lines.push("");
+  lines.push(`※ ${RULES.basisDate} 기준 참고용. 실제 금액은 상황·시점에 따라 다름.`);
+  return lines.join("\n");
+}
+
+window.copySummary = () => {
+  if (!LAST) return;
+  navigator.clipboard.writeText(LAST).then(() => toast("결과 요약을 복사했어요")).catch(() => {
+    const ta = document.createElement("textarea");
+    ta.value = LAST; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("결과 요약을 복사했어요"); } catch (e) { toast("복사에 실패했어요"); }
+    document.body.removeChild(ta);
+  });
+};
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 1800);
+}
+
+document.getElementById("basisDate").textContent = RULES.basisDate + " 기준";
+renderStep();
+
+// PWA 서비스워커 등록
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

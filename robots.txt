@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://busang-gu.github.io/cost-calculator/sitemap.xml
